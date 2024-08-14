@@ -3,7 +3,7 @@ using Hive.Core.Enums;
 
 namespace Hive.Core.Models.Bugs;
 
-[MustWalk(WalkAmount = 3)]
+[ExactWalk(WalkAmount = 3)]
 public class SpiderBug : Bug
 {
 	public override string Name => "Spider";
@@ -15,8 +15,6 @@ public class SpiderBug : Bug
 	public override int GetAmount => 3;
 
 	public override char ShortRepresentation => 'S';
-
-	public override bool MoveRestrictionsApply => true;
 
 	public override MoveBehavior MoveBehavior => MoveBehavior.MustMove;
 
