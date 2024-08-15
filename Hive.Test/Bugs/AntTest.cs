@@ -30,16 +30,30 @@ public class AntTest
 
 		List<Move> moves = ant.PossibleMoves(board);
 
-		// TODO; incorporate placing rules
-		// Strictly speaking move-wise, a queen could only move 2 places.
-		// Assert.That(moves, Has.Count.EqualTo(2));
+		Assert.That(moves, Has.Count.EqualTo(13));
 
 		// Assert move positions
 		List<Cube> movePositions = moves.Select(m => ((AttackMove)m).AttackPosition).ToList();
-		// Assert.Multiple(() =>
-		// {
-		// 	Assert.That(CubeListExtensions.ContainsCube(movePositions, new Axial(0, -2)));
-		// 	Assert.That(CubeListExtensions.ContainsCube(movePositions, new Axial(1, 1)));
-		// });
+		List<Axial> rightMovePositions = new([
+			new Axial(0, 1),
+			new Axial(1, 0),
+			new Axial(1, 1),
+			new Axial(2, 1),
+			new Axial(3, 0),
+			new Axial(3, -1),
+			new Axial(3, -2),
+			new Axial(3, -3),
+			new Axial(2, -3),
+			new Axial(1, -3),
+			new Axial(0, -2),
+			new Axial(-1, -1),
+			new Axial(-1, 0),
+		]);
+
+
+		foreach (var pos in rightMovePositions)
+		{
+			Assert.That(CubeListExtensions.ContainsCube(movePositions, pos));
+		}
 	}
 }
